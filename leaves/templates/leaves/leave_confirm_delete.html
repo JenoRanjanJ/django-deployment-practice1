@@ -1,0 +1,15 @@
+{% extends 'leaves/base.html' %}
+{% block title %}Delete Leave{% endblock %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <h3>Confirm Delete</h3>
+      <p>Are you sure you want to delete this leave request?</p>
+      <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger" type="submit">Yes, delete</button>
+        <a class="btn btn-secondary" href="{% url 'leaves:leave-detail' object.pk %}">Cancel</a>
+      </form>
+    </div>
+  </div>
+{% endblock %}

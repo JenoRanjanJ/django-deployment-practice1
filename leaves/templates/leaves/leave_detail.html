@@ -1,0 +1,22 @@
+{% extends 'leaves/base.html' %}
+{% block title %}Leave detail{% endblock %}
+{% block content %}
+  <div class="card">
+    <div class="card-body">
+      <h3 class="card-title">By: {{ leave.employee.username }}</h3>
+      <p class="card-text">{{ leave.reason|linebreaks }}</p>
+      <p class="card-text"><small class="text-muted">Status: {{ leave.get_status_display }} | Created: {{ leave.created_at|date:"M d, Y H:i" }}</small></p>
+
+      {% if user == leave.employee and leave.status == 'P' %}
+        <a class="btn btn-primary" href="{% url 'leaves:leave-edit' leave.pk %}">Edit</a>
+        <a class="btn btn-danger" href="{% url 'leaves:leave-delete' leave.pk %}">Delete</a>
+      {% endif %}
+
+      {% if user.is_staff or user.is_superuser %}
+        <a class="btn btn-outline-primary" href="{% url 'leaves:leave-status' leave.pk %}">Change Status</a>
+      {% endif %}
+
+      <a class="btn btn-secondary" href="{% url 'leaves:leave-list' %}">Back</a>
+    </div>
+  </div>
+{% endblock %}

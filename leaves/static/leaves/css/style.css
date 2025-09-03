@@ -1,0 +1,5 @@
+/* leaves/static/leaves/css/style.css */
+body { background: #f7f9fb; }
+.container { max-width: 1000px; }
+.card { margin-bottom: 20px; }
+.text-truncate { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
